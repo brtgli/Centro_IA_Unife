@@ -1,0 +1,2300 @@
+<!doctype html>
+<html lang="it">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IA@unife - Competenze e contatti</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 2rem 1rem;
+      background: #f5f7fb;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #1f2937;
+    }
+
+    .preview-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .preview-title {
+      max-width: 1120px;
+      margin: 0 auto 1rem;
+    }
+
+    .preview-title h1 {
+      margin: 0 0 .4rem;
+      color: #153e75;
+    }
+
+    .preview-title p {
+      margin: 0 0 1.3rem;
+      color: #586174;
+    }
+
+    /* IA@unife - stile per la pagina competenze/macroaree in Plone 6
+   Compatibile con il codice HTML incollato in chat: table.listing, evidence-block,
+   iaunife-competence, iaunife-card, discreet, iaunife-tags, iaunife-dept. */
+
+    /* Nasconde il paragrafo hero vuoto che Plone/TinyMCE puo lasciare in cima. */
+    p.hero.text-start:empty {
+      display: none;
+    }
+
+    /* Variabili grafiche condivise. */
+    .iaunife-competence,
+    table.listing.text-center {
+      --ia-border: #d9dee7;
+      --ia-text: #1f2937;
+      --ia-muted: #586174;
+      --ia-card: #ffffff;
+      --ia-soft: #f7f9fc;
+      --ia-accent: #153e75;
+      --ia-accent-2: #2f67b1;
+      --ia-tag-bg: #eef4ff;
+      --ia-tag-border: #d7e6ff;
+      --ia-note-bg: #fffbe8;
+      --ia-note-border: #efe3a2;
+    }
+
+    /* Contenitore principale. */
+    .iaunife-competence {
+      max-width: 1120px;
+      margin: 0 auto;
+      color: var(--ia-text);
+      line-height: 1.55;
+    }
+
+    .iaunife-competence * {
+      box-sizing: border-box;
+    }
+
+    /* Tabelle statistiche generate da Plone: rese come tre riquadri. */
+    table.listing.text-center {
+      width: 100% !important;
+      max-width: 1120px;
+      margin: 0 auto 1.15rem;
+      border: 0 !important;
+      border-collapse: separate !important;
+      border-spacing: 0 !important;
+      background: transparent !important;
+    }
+
+    table.listing.text-center colgroup {
+      display: none;
+    }
+
+    table.listing.text-center tbody,
+    table.listing.text-center tr {
+      display: block;
+      width: 100%;
+    }
+
+    table.listing.text-center tr {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    table.listing.text-center td {
+      display: block;
+      width: auto !important;
+      border: 1px solid var(--ia-border) !important;
+      border-radius: 16px;
+      padding: 1rem 1.1rem !important;
+      background: var(--ia-card) !important;
+      text-align: center;
+      box-shadow: 0 4px 18px rgba(20, 35, 60, 0.05);
+      vertical-align: middle;
+    }
+
+    table.listing.text-center h4.evidence-block {
+      margin: 0;
+      color: var(--ia-muted);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    table.listing.text-center h4.evidence-block strong {
+      display: block;
+      margin-bottom: 0.18rem;
+      color: var(--ia-accent);
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    table.listing.text-center h4.evidence-block span {
+      display: inline;
+      color: var(--ia-muted);
+    }
+
+    /* Nota iniziale: il codice incollato ha una doppia iaunife-stats; qui viene resa come box informativo. */
+    .iaunife-competence>.iaunife-stats {
+      display: block;
+      margin: 1.1rem 0 1.25rem;
+    }
+
+    .iaunife-competence>.iaunife-stats .iaunife-stats {
+      display: block;
+      margin: 0;
+    }
+
+    .iaunife-competence>.iaunife-stats .iaunife-stats>div,
+    .iaunife-note {
+      padding: 0.95rem 1.05rem;
+      border: 1px solid var(--ia-note-border);
+      border-radius: 14px;
+      background: var(--ia-note-bg);
+      color: #504100;
+      box-shadow: 0 2px 10px rgba(80, 65, 0, 0.04);
+    }
+
+    .iaunife-competence>.iaunife-stats em,
+    .iaunife-note em {
+      font-style: normal;
+    }
+
+    .iaunife-competence>.iaunife-stats strong,
+    .iaunife-note strong {
+      color: #3f3300;
+    }
+
+    /* Eventuali paragrafi vuoti con link ancora per vecchio indice. */
+    .iaunife-competence>p:has(a:empty) {
+      display: none;
+    }
+
+    /* Ricerca, se viene aggiunto lo snippet o lo script automatico. */
+    .iaunife-search {
+      margin: 1.2rem 0 1.5rem;
+      padding: 1rem;
+      border: 1px solid var(--ia-border);
+      border-radius: 16px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      box-shadow: 0 4px 18px rgba(20, 35, 60, 0.05);
+    }
+
+    .iaunife-search label {
+      display: block;
+      margin-bottom: 0.55rem;
+      color: var(--ia-accent);
+      font-weight: 800;
+    }
+
+    .iaunife-search-row {
+      display: flex;
+      gap: 0.6rem;
+      align-items: stretch;
+    }
+
+    .iaunife-search-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      width: 100%;
+      border: 1px solid var(--ia-border);
+      border-radius: 12px;
+      padding: 0.8rem 0.95rem;
+      background: #ffffff;
+      color: var(--ia-text);
+      font: inherit;
+    }
+
+    .iaunife-search-input:focus {
+      border-color: var(--ia-accent);
+      outline: 3px solid #d7e6ff;
+    }
+
+    .iaunife-search-reset {
+      border: 1px solid var(--ia-border);
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      background: #f7f9fc;
+      color: var(--ia-accent);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .iaunife-search-reset:hover,
+    .iaunife-search-reset:focus {
+      background: #eef4ff;
+    }
+
+    .iaunife-search-status {
+      margin: 0.55rem 0 0;
+      color: var(--ia-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Lista delle macroaree. */
+    .iaunife-cards {
+      display: grid;
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .iaunife-card {
+      overflow: hidden;
+      border: 1px solid var(--ia-border);
+      border-radius: 18px;
+      background: var(--ia-card);
+      box-shadow: 0 3px 15px rgba(20, 35, 60, 0.045);
+    }
+
+    .iaunife-card[hidden] {
+      display: none !important;
+    }
+
+    .iaunife-card[open] {
+      box-shadow: 0 8px 26px rgba(20, 35, 60, 0.08);
+    }
+
+    .iaunife-card summary {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 58px;
+      padding: 1rem 1.15rem 1rem 3rem;
+      color: var(--ia-accent);
+      font-size: 1.06rem;
+      font-weight: 850;
+      line-height: 1.25;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .iaunife-card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .iaunife-card summary::before {
+      content: '+';
+      position: absolute;
+      left: 1.05rem;
+      top: 50%;
+      width: 1.35rem;
+      height: 1.35rem;
+      transform: translateY(-50%);
+      border-radius: 999px;
+      background: var(--ia-tag-bg);
+      color: var(--ia-accent);
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 900;
+      line-height: 1.27rem;
+    }
+
+    .iaunife-card[open] summary {
+      border-bottom: 1px solid var(--ia-border);
+      background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+    }
+
+    .iaunife-card[open] summary::before {
+      content: '-';
+      line-height: 1.2rem;
+    }
+
+    .iaunife-card summary .discreet,
+    .iaunife-count {
+      flex: 0 0 auto;
+      color: var(--ia-muted);
+      font-size: 0.95rem;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .iaunife-card-body {
+      padding: 1.05rem 1.15rem 1.15rem;
+    }
+
+    .iaunife-desc {
+      margin: 0 0 0.7rem;
+      color: var(--ia-text);
+      font-size: 1rem;
+    }
+
+    .iaunife-meta {
+      display: inline-block;
+      margin: 0 0 0.85rem;
+      padding: 0.35rem 0.6rem;
+      border-radius: 999px;
+      background: var(--ia-soft);
+      color: var(--ia-muted);
+      font-size: 0.93rem;
+    }
+
+    .iaunife-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0 0 1.05rem;
+    }
+
+    .iaunife-tags span {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--ia-tag-border);
+      border-radius: 999px;
+      padding: 0.23rem 0.64rem;
+      background: var(--ia-tag-bg);
+      color: var(--ia-accent);
+      font-size: 0.9rem;
+      font-weight: 650;
+    }
+
+    .iaunife-groups {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .iaunife-dept {
+      border: 1px solid var(--ia-border);
+      border-radius: 14px;
+      padding: 0.85rem 0.95rem;
+      background: #ffffff;
+    }
+
+    .iaunife-dept h4 {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.7rem;
+      margin: 0 0 0.55rem;
+      color: var(--ia-accent);
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .iaunife-dept h4 span {
+      flex: 0 0 auto;
+      min-width: 1.7rem;
+      border-radius: 999px;
+      padding: 0.08rem 0.45rem;
+      background: var(--ia-soft);
+      color: var(--ia-muted);
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .iaunife-dept ul {
+      margin: 0;
+      padding-left: 1.15rem;
+    }
+
+    .iaunife-dept li {
+      margin: 0.24rem 0;
+    }
+
+    @media (max-width: 760px) {
+      table.listing.text-center tr {
+        grid-template-columns: 1fr;
+      }
+
+      .iaunife-search-row {
+        display: block;
+      }
+
+      .iaunife-search-reset {
+        width: 100%;
+        margin-top: 0.55rem;
+      }
+
+      .iaunife-card summary {
+        display: block;
+        padding-right: 1rem;
+      }
+
+      .iaunife-card summary .discreet,
+      .iaunife-count {
+        display: block;
+        margin-top: 0.28rem;
+        white-space: normal;
+      }
+
+      .iaunife-groups {
+        grid-template-columns: 1fr;
+      }
+
+      .iaunife-dept h4 {
+        display: block;
+      }
+
+      .iaunife-dept h4 span {
+        display: inline-block;
+        margin-top: 0.25rem;
+      }
+    }
+
+
+    /* IA@unife - piccolo complemento grafico per la ricerca estesa. */
+    .iaunife-search-help {
+      margin: .45rem 0 0;
+      color: var(--ia-muted, #586174);
+      font-size: .95rem;
+    }
+
+    .iaunife-dept.iaunife-dept-match {
+      border-color: var(--ia-accent-2, #2f67b1) !important;
+      background: #f3f8ff;
+      box-shadow: 0 0 0 2px rgba(47, 103, 177, .12);
+    }
+
+    .iaunife-dept.iaunife-dept-match h4 {
+      color: var(--ia-accent, #153e75);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="preview-wrap">
+    <div class="preview-title">
+      <h1>Trova competenze e contatti IA@unife</h1>
+      <!--p>Anteprima dello stile applicato al codice HTML corrente.</p-->
+    </div>
+
+    <p class="hero text-start"></p>
+    <table class="listing text-center" style="width: 100%;">
+      <colgroup>
+        <col style="width: 31.2098%;">
+        <col style="width: 34.308%;">
+        <col style="width: 34.4663%;">
+      </colgroup>
+      <tbody>
+        <tr>
+          <td>
+            <h4 class="evidence-block"><strong>95 </strong><span>aderenti</span></h4>
+          </td>
+          <td>
+            <h4 class="evidence-block"><strong>20 </strong><span>Dipartimenti/Uffici</span></h4>
+          </td>
+          <td>
+            <h4 class="evidence-block"><strong>16 </strong>macroaree</h4>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="iaunife-competence" data-component="iaunife-macroaree-contatti">
+      <div class="iaunife-stats" aria-label="Sintesi dei dati">
+        <div><em><strong>Nota:</strong> i nominativi sono stati estratti dalle richieste di adesione e deduplicati all’interno di ciascuna macroarea. Non indicano referenti formalmente nominati, ma persone che hanno dichiarato competenze o interessi coerenti con la macroarea.</em></div>
+      </div>
+
+      <div class="iaunife-cards">
+        <details class="iaunife-card" id="humanities-economics-law" data-search="Humanities, Economics, Law Diritto e regolazione dell’IA, economia digitale, impatti sociali, policy pubbliche, etica e humanities digitali. regolazione economia digitale policy humanities impatto sociale Ciro Grandi Chiara Pollio Fabio Romanini Anita Gramigna Silvia Zanazzi diritto penale ai regulation liability product safety autonomous systems industrial policies digital race politiche industriali digital humanities linguistica qualita linguistica italiano intelligenza artificiale educational technology inclusione didattica IA educazione disabilita Dipartimento di Scienze dell’Ambiente e della Prevenzione Alessandra Vecchi Chiara Pollio Claudia Tubertini Elena Marrocchino Livio Zerbini Lorenzo Caruso Mauro Vaccarezza Pierpaola Pierucci Tania Tomasi Chiara Pollio labour economics innovation economics public economics educational technology industrial policies digital race trasformazioni sistemi produttivi Dipartimento di Studi Umanistici Agostino Cera Anita Gramigna Fabio Romanini Marco Luca Pedroni Micaela Latini Roberto Formisano Silvia Zanazzi Fabio Romanini Anita Gramigna Silvia Zanazzi digital humanities filosofia tecnologia epistemologia qualita linguistica italiano IA educational technology social cognition human ai interaction inclusione didattica Dipartimento di Economia e Management Antonio Musolesi Beatrice Orlando Enrico Bracci Enrico Deidda Gagliardo Lauretta Rubini Nicolò Barbieri Dipartimento di Giurisprudenza Ciro Grandi Costanza Bernasconi Enrico Maestri Marco Greggi Ciro Grandi ai regulation compliance product safety autonomous systems diritto penale responsabilita liability Dipartimento di Ingegneria Gianluca Mazzini Marco Gavanelli Dipartimento di Neuroscienze e Riabilitazione Lisa Bortolotti Martino Belvederi Murri Dipartimento di Scienze Mediche Alberto Jori Lorenza Occari Dipartimento di Fisica e Scienze della Terra Rosa Brancaccio Dipartimento di Matematica e Informatica Enrico Facca Dipartimento di Medicina Traslazionale e per la Romagna Serena Pastore Dipartimento di Scienze della Vita e Biotecnologie Monica Borgatti Research Manager Francesco Forastieri Sede Centrale Linda Polastri Ufficio Tirocini e placement Calin Cosmin Chelariu">
+          <summary>
+            <span>Humanities, Economics, Law</span>
+            <span class="iaunife-count discreet">39 aderenti</span>
+          </summary>
+          <div class="iaunife-card-body">
+            <p class="iaunife-desc">Diritto e regolazione dell’IA, economia digitale, impatti sociali, policy pubbliche, etica e humanities digitali.</p>
+            <p class="iaunife-meta"><strong>39</strong> aderenti - <strong>14</strong> Dipartimenti/Uffici coinvolti.</p>
+            <div class="iaunife-tags"><span>regolazione</span><span>economia digitale</span><span>policy</span><span>humanities</span><span>impatto sociale</span></div>
+            <div class="iaunife-groups">
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze dell’Ambiente e della Prevenzione <span>9 persone</span></h4>
+                <ul>
+                  <li>Alessandra Vecchi</li>
+                  <li>Chiara Pollio</li>
+                  <li>Claudia Tubertini</li>
+                  <li>Elena Marrocchino</li>
+                  <li>Livio Zerbini</li>
+                  <li>Lorenzo Caruso</li>
+                  <li>Mauro Vaccarezza</li>
+                  <li>Pierpaola Pierucci</li>
+                  <li>Tania Tomasi</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Studi Umanistici <span>7 persone</span></h4>
+                <ul>
+                  <li>Agostino Cera</li>
+                  <li>Anita Gramigna</li>
+                  <li>Fabio Romanini</li>
+                  <li>Marco Luca Pedroni</li>
+                  <li>Micaela Latini</li>
+                  <li>Roberto Formisano</li>
+                  <li>Silvia Zanazzi</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Economia e Management <span>6 persone</span></h4>
+                <ul>
+                  <li>Antonio Musolesi</li>
+                  <li>Beatrice Orlando</li>
+                  <li>Enrico Bracci</li>
+                  <li>Enrico Deidda Gagliardo</li>
+                  <li>Lauretta Rubini</li>
+                  <li>Nicolò Barbieri</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Giurisprudenza <span>4 persone</span></h4>
+                <ul>
+                  <li>Ciro Grandi</li>
+                  <li>Costanza Bernasconi</li>
+                  <li>Enrico Maestri</li>
+                  <li>Marco Greggi</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Ingegneria <span>2 persone</span></h4>
+                <ul>
+                  <li>Gianluca Mazzini</li>
+                  <li>Marco Gavanelli</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Neuroscienze e Riabilitazione <span>2 persone</span></h4>
+                <ul>
+                  <li>Lisa Bortolotti</li>
+                  <li>Martino Belvederi Murri</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze Mediche <span>2 persone</span></h4>
+                <ul>
+                  <li>Alberto Jori</li>
+                  <li>Lorenza Occari</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Fisica e Scienze della Terra <span>1 persona</span></h4>
+                <ul>
+                  <li>Rosa Brancaccio</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Matematica e Informatica <span>1 persona</span></h4>
+                <ul>
+                  <li>Enrico Facca</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Medicina Traslazionale e per la Romagna <span>1 persona</span></h4>
+                <ul>
+                  <li>Serena Pastore</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze della Vita e Biotecnologie <span>1 persona</span></h4>
+                <ul>
+                  <li>Monica Borgatti</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Research Manager <span>1 persona</span></h4>
+                <ul>
+                  <li>Francesco Forastieri</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Sede Centrale <span>1 persona</span></h4>
+                <ul>
+                  <li>Linda Polastri</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Ufficio Tirocini e placement <span>1 persona</span></h4>
+                <ul>
+                  <li>Calin Cosmin Chelariu</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </details>
+        <details class="iaunife-card" id="fairness-ethics-and-trust" data-search="Fairness, Ethics, and Trust Affidabilità, responsabilità, trasparenza, sicurezza, bias, privacy e uso responsabile dell’IA. etica responsabilità bias privacy trasparenza Chiara Pollio Anita Gramigna Silvia Zanazzi responsible ai social good societal impacts machine ethics morality value based ai inclusione disabilita trasformazioni sistemi produttivi uso responsabile AI Dipartimento di Ingegneria Alessandro Lazzarini Cesare Stefanelli Evelina Lamma Gianluca Mazzini Marcello Bonfè Marco Gavanelli Dipartimento di Economia e Management Antonio Musolesi Beatrice Orlando Enrico Bracci Enrico Deidda Gagliardo Nicolò Barbieri Dipartimento di Studi Umanistici Agostino Cera Anita Gramigna Marco Luca Pedroni Roberto Formisano Silvia Zanazzi Anita Gramigna Silvia Zanazzi machine ethics morality value based ai responsible ai social good societal impacts inclusione disabilita Dipartimento di Scienze dell’Ambiente e della Prevenzione Alessandra Vecchi Chiara Pollio Pierpaola Pierucci Tania Tomasi Chiara Pollio ai for social good responsible ai trasformazioni sistemi produttivi uso responsabile intelligenza artificiale Dipartimento di Giurisprudenza Costanza Bernasconi Enrico Maestri Dipartimento di Medicina Traslazionale e per la Romagna Lucia Carmela Cosenza Tullio Golia D’Augè Dipartimento di Neuroscienze e Riabilitazione Lisa Bortolotti Martino Belvederi Murri Dipartimento di Scienze Mediche Alberto Jori Lorenza Occari Area Biblioteche Michele Donegatti Dipartimento di Matematica e Informatica Enrico Facca Ufficio Reti e Sistemi Enrico Ardizzoni Ufficio Tirocini e placement Calin Cosmin Chelariu">
+          <summary>
+            <span>Fairness, Ethics, and Trust</span>
+            <span class="iaunife-count discreet">32 aderenti</span>
+          </summary>
+          <div class="iaunife-card-body">
+            <p class="iaunife-desc">Affidabilità, responsabilità, trasparenza, sicurezza, bias, privacy e uso responsabile dell’IA.</p>
+            <p class="iaunife-meta"><strong>32</strong> aderenti - <strong>12</strong> Dipartimenti/Uffici coinvolti.</p>
+            <div class="iaunife-tags"><span>etica</span><span>responsabilità</span><span>bias</span><span>privacy</span><span>trasparenza</span></div>
+            <div class="iaunife-groups">
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Ingegneria <span>6 persone</span></h4>
+                <ul>
+                  <li>Alessandro Lazzarini</li>
+                  <li>Cesare Stefanelli</li>
+                  <li>Evelina Lamma</li>
+                  <li>Gianluca Mazzini</li>
+                  <li>Marcello Bonfè</li>
+                  <li>Marco Gavanelli</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Economia e Management <span>5 persone</span></h4>
+                <ul>
+                  <li>Antonio Musolesi</li>
+                  <li>Beatrice Orlando</li>
+                  <li>Enrico Bracci</li>
+                  <li>Enrico Deidda Gagliardo</li>
+                  <li>Nicolò Barbieri</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Studi Umanistici <span>5 persone</span></h4>
+                <ul>
+                  <li>Agostino Cera</li>
+                  <li>Anita Gramigna</li>
+                  <li>Marco Luca Pedroni</li>
+                  <li>Roberto Formisano</li>
+                  <li>Silvia Zanazzi</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze dell’Ambiente e della Prevenzione <span>4 persone</span></h4>
+                <ul>
+                  <li>Alessandra Vecchi</li>
+                  <li>Chiara Pollio</li>
+                  <li>Pierpaola Pierucci</li>
+                  <li>Tania Tomasi</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Giurisprudenza <span>2 persone</span></h4>
+                <ul>
+                  <li>Costanza Bernasconi</li>
+                  <li>Enrico Maestri</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Medicina Traslazionale e per la Romagna <span>2 persone</span></h4>
+                <ul>
+                  <li>Lucia Carmela Cosenza</li>
+                  <li>Tullio Golia D’Augè</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Neuroscienze e Riabilitazione <span>2 persone</span></h4>
+                <ul>
+                  <li>Lisa Bortolotti</li>
+                  <li>Martino Belvederi Murri</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze Mediche <span>2 persone</span></h4>
+                <ul>
+                  <li>Alberto Jori</li>
+                  <li>Lorenza Occari</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Area Biblioteche <span>1 persona</span></h4>
+                <ul>
+                  <li>Michele Donegatti</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Matematica e Informatica <span>1 persona</span></h4>
+                <ul>
+                  <li>Enrico Facca</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Ufficio Reti e Sistemi <span>1 persona</span></h4>
+                <ul>
+                  <li>Enrico Ardizzoni</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Ufficio Tirocini e placement <span>1 persona</span></h4>
+                <ul>
+                  <li>Calin Cosmin Chelariu</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </details>
+        <details class="iaunife-card" id="applications" data-search="Applications Applicazioni dell’IA in medicina, salute, ambiente, energia, IoT, mobilità, beni culturali, industria e servizi. salute ambiente IoT industria servizi Antonella Ciancetta Luca Baccilieri Alessandro Gabbana Giovanni Di Domenico Anita Gramigna Silvia Zanazzi ai assisted drug design progettazione farmaci biofarmaci processi amministrativi efficientamento fluidodinamica physics informed machine learning tomografia cognitive science neuroscienze educazione inclusione Dipartimento di Ingegneria Alessandro Lazzarini Andrea Conti Cesare Stefanelli Elena Benvenuti Emiliano Mucchi Evelina Lamma Gianluca Mazzini Marcello Bonfè Marco Gavanelli Mauro Venturini Raffaele Di Gregorio Stefano Ciammarughi Dipartimento di Medicina Traslazionale e per la Romagna Angeli Christy Yu Gaetano Scaramuzzo Lisa Lungaro Luca Lombardo Luca Urso Lucia Carmela Cosenza Massimo Busin Massimo Guidoboni Michele Domenico Spampinato Serena Pastore Tullio Golia D’Augè Dipartimento di Scienze dell’Ambiente e della Prevenzione Alessandra Vecchi Claudia Tubertini Elena Marrocchino Elisa Iacomini Giulia Bertaglia Lorenzo Caruso Mauro Vaccarezza Pierpaola Pierucci Sergio Crovella Dipartimento di Matematica e Informatica Andrea Medaglia Cinzia Bisi Enrico Facca Giacomo Dimarco Mauro Tortonesi Michele Fraccaroli Dipartimento di Neuroscienze e Riabilitazione Alessandro D’Ausilio Caterina Ferri Gianluca Aguiari Giorgio Rispoli Laila Craighero Martino Belvederi Murri Dipartimento di Fisica e Scienze della Terra Alessandro Gabbana Cristiano Guidorzi Giovanni Di Domenico Mattia Bulla Rosa Brancaccio Alessandro Gabbana Giovanni Di Domenico deep learning fluidodinamica tomography tomografia physical sciences physics informed machine learning Dipartimento di Scienze Mediche Alberto Jori Andrea Menegatti Gian Luca Colussi Lorenza Occari Marco Manfrini Dipartimento di Scienze Chimiche, Farmaceutiche e Agrarie Alberto Ongaro Antonella Ciancetta Flavio Antonio Franchina Riccardo Zese Antonella Ciancetta AI-assisted drug design progettazione razionale farmaci biofarmaci modellistica molecolare molecular modelling drug discovery Dipartimento di Studi Umanistici Agostino Cera Anita Gramigna Silvia Zanazzi Anita Gramigna Silvia Zanazzi cognitive science neuroscience ai education inclusione didattica disabilita Dipartimento di Giurisprudenza Costanza Bernasconi Enrico Maestri Dipartimento di Scienze della Vita e Biotecnologie Andrea Benazzo Monica Borgatti Area Biblioteche Michele Donegatti Dipartimento di Architettura Michele Bottarelli Dipartimento di Economia e Management Antonio Musolesi Research Manager Francesco Forastieri Sede Centrale Linda Polastri Ufficio Reti e Sistemi Enrico Ardizzoni Ufficio Ricerca Internazionale e Progettazione Luca Baccilieri Luca Baccilieri applicazioni IA efficientamento processi amministrativi generative ai ufficio ricerca internazionale progettazione amministrazione Ufficio Scuole di Specializzazione Sanitarie Barbara Mari">
+          <summary>
+            <span>Applications</span>
+            <span class="iaunife-count discreet">73 aderenti</span>
+          </summary>
+          <div class="iaunife-card-body">
+            <p class="iaunife-desc">Applicazioni dell’IA in medicina, salute, ambiente, energia, IoT, mobilità, beni culturali, industria e servizi.</p>
+            <p class="iaunife-meta"><strong>73</strong> aderenti - <strong>19</strong> Dipartimenti/Uffici coinvolti.</p>
+            <div class="iaunife-tags"><span>salute</span><span>ambiente</span><span>IoT</span><span>industria</span><span>servizi</span></div>
+            <div class="iaunife-groups">
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Ingegneria <span>12 persone</span></h4>
+                <ul>
+                  <li>Alessandro Lazzarini</li>
+                  <li>Andrea Conti</li>
+                  <li>Cesare Stefanelli</li>
+                  <li>Elena Benvenuti</li>
+                  <li>Emiliano Mucchi</li>
+                  <li>Evelina Lamma</li>
+                  <li>Gianluca Mazzini</li>
+                  <li>Marcello Bonfè</li>
+                  <li>Marco Gavanelli</li>
+                  <li>Mauro Venturini</li>
+                  <li>Raffaele Di Gregorio</li>
+                  <li>Stefano Ciammarughi</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Medicina Traslazionale e per la Romagna <span>11 persone</span></h4>
+                <ul>
+                  <li>Angeli Christy Yu</li>
+                  <li>Gaetano Scaramuzzo</li>
+                  <li>Lisa Lungaro</li>
+                  <li>Luca Lombardo</li>
+                  <li>Luca Urso</li>
+                  <li>Lucia Carmela Cosenza</li>
+                  <li>Massimo Busin</li>
+                  <li>Massimo Guidoboni</li>
+                  <li>Michele Domenico Spampinato</li>
+                  <li>Serena Pastore</li>
+                  <li>Tullio Golia D’Augè</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze dell’Ambiente e della Prevenzione <span>9 persone</span></h4>
+                <ul>
+                  <li>Alessandra Vecchi</li>
+                  <li>Claudia Tubertini</li>
+                  <li>Elena Marrocchino</li>
+                  <li>Elisa Iacomini</li>
+                  <li>Giulia Bertaglia</li>
+                  <li>Lorenzo Caruso</li>
+                  <li>Mauro Vaccarezza</li>
+                  <li>Pierpaola Pierucci</li>
+                  <li>Sergio Crovella</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Matematica e Informatica <span>6 persone</span></h4>
+                <ul>
+                  <li>Andrea Medaglia</li>
+                  <li>Cinzia Bisi</li>
+                  <li>Enrico Facca</li>
+                  <li>Giacomo Dimarco</li>
+                  <li>Mauro Tortonesi</li>
+                  <li>Michele Fraccaroli</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Neuroscienze e Riabilitazione <span>6 persone</span></h4>
+                <ul>
+                  <li>Alessandro D’Ausilio</li>
+                  <li>Caterina Ferri</li>
+                  <li>Gianluca Aguiari</li>
+                  <li>Giorgio Rispoli</li>
+                  <li>Laila Craighero</li>
+                  <li>Martino Belvederi Murri</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Fisica e Scienze della Terra <span>5 persone</span></h4>
+                <ul>
+                  <li>Alessandro Gabbana</li>
+                  <li>Cristiano Guidorzi</li>
+                  <li>Giovanni Di Domenico</li>
+                  <li>Mattia Bulla</li>
+                  <li>Rosa Brancaccio</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze Mediche <span>5 persone</span></h4>
+                <ul>
+                  <li>Alberto Jori</li>
+                  <li>Andrea Menegatti</li>
+                  <li>Gian Luca Colussi</li>
+                  <li>Lorenza Occari</li>
+                  <li>Marco Manfrini</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze Chimiche, Farmaceutiche e Agrarie <span>4 persone</span></h4>
+                <ul>
+                  <li>Alberto Ongaro</li>
+                  <li>Antonella Ciancetta</li>
+                  <li>Flavio Antonio Franchina</li>
+                  <li>Riccardo Zese</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Studi Umanistici <span>3 persone</span></h4>
+                <ul>
+                  <li>Agostino Cera</li>
+                  <li>Anita Gramigna</li>
+                  <li>Silvia Zanazzi</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Giurisprudenza <span>2 persone</span></h4>
+                <ul>
+                  <li>Costanza Bernasconi</li>
+                  <li>Enrico Maestri</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze della Vita e Biotecnologie <span>2 persone</span></h4>
+                <ul>
+                  <li>Andrea Benazzo</li>
+                  <li>Monica Borgatti</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Area Biblioteche <span>1 persona</span></h4>
+                <ul>
+                  <li>Michele Donegatti</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Architettura <span>1 persona</span></h4>
+                <ul>
+                  <li>Michele Bottarelli</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Economia e Management <span>1 persona</span></h4>
+                <ul>
+                  <li>Antonio Musolesi</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Research Manager <span>1 persona</span></h4>
+                <ul>
+                  <li>Francesco Forastieri</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Sede Centrale <span>1 persona</span></h4>
+                <ul>
+                  <li>Linda Polastri</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Ufficio Reti e Sistemi <span>1 persona</span></h4>
+                <ul>
+                  <li>Enrico Ardizzoni</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Ufficio Ricerca Internazionale e Progettazione <span>1 persona</span></h4>
+                <ul>
+                  <li>Luca Baccilieri</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Ufficio Scuole di Specializzazione Sanitarie <span>1 persona</span></h4>
+                <ul>
+                  <li>Barbara Mari</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </details>
+        <details class="iaunife-card" id="uncertainty-in-ai" data-search="Uncertainty in AI Modelli probabilistici, inferenza, causalità, ottimizzazione stocastica e decisioni in condizioni di incertezza. probabilità inferenza causalità modelli stocastici Dipartimento di Matematica e Informatica Andrea Medaglia Cinzia Bisi Enrico Facca Fabrizio Riguzzi Giacomo Dimarco Lorenzo Pareschi Michele Fraccaroli Dipartimento di Ingegneria Andrea Conti Elena Benvenuti Evelina Lamma Gianluca Mazzini Dipartimento di Scienze Mediche Alberto Jori Gian Luca Colussi Lorenza Occari Dipartimento di Giurisprudenza Enrico Maestri Marco Greggi Dipartimento di Neuroscienze e Riabilitazione Gianluca Aguiari Martino Belvederi Murri Dipartimento di Scienze della Vita e Biotecnologie Andrea Benazzo Monica Borgatti Dipartimento di Scienze dell’Ambiente e della Prevenzione Damiano Azzolini Giulia Bertaglia Dipartimento di Economia e Management Antonio Musolesi Dipartimento di Fisica e Scienze della Terra Cristiano Guidorzi Dipartimento di Medicina Traslazionale e per la Romagna Tullio Golia D’Augè Dipartimento di Studi Umanistici Agostino Cera Research Manager Francesco Forastieri">
+          <summary>
+            <span>Uncertainty in AI</span>
+            <span class="iaunife-count discreet">27 aderenti</span>
+          </summary>
+          <div class="iaunife-card-body">
+            <p class="iaunife-desc">Modelli probabilistici, inferenza, causalità, ottimizzazione stocastica e decisioni in condizioni di incertezza.</p>
+            <p class="iaunife-meta"><strong>27</strong> aderenti - <strong>12</strong> Dipartimenti/Uffici coinvolti.</p>
+            <div class="iaunife-tags"><span>probabilità</span><span>inferenza</span><span>causalità</span><span>modelli stocastici</span></div>
+            <div class="iaunife-groups">
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Matematica e Informatica <span>7 persone</span></h4>
+                <ul>
+                  <li>Andrea Medaglia</li>
+                  <li>Cinzia Bisi</li>
+                  <li>Enrico Facca</li>
+                  <li>Fabrizio Riguzzi</li>
+                  <li>Giacomo Dimarco</li>
+                  <li>Lorenzo Pareschi</li>
+                  <li>Michele Fraccaroli</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Ingegneria <span>4 persone</span></h4>
+                <ul>
+                  <li>Andrea Conti</li>
+                  <li>Elena Benvenuti</li>
+                  <li>Evelina Lamma</li>
+                  <li>Gianluca Mazzini</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze Mediche <span>3 persone</span></h4>
+                <ul>
+                  <li>Alberto Jori</li>
+                  <li>Gian Luca Colussi</li>
+                  <li>Lorenza Occari</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Giurisprudenza <span>2 persone</span></h4>
+                <ul>
+                  <li>Enrico Maestri</li>
+                  <li>Marco Greggi</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Neuroscienze e Riabilitazione <span>2 persone</span></h4>
+                <ul>
+                  <li>Gianluca Aguiari</li>
+                  <li>Martino Belvederi Murri</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze della Vita e Biotecnologie <span>2 persone</span></h4>
+                <ul>
+                  <li>Andrea Benazzo</li>
+                  <li>Monica Borgatti</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze dell’Ambiente e della Prevenzione <span>2 persone</span></h4>
+                <ul>
+                  <li>Damiano Azzolini</li>
+                  <li>Giulia Bertaglia</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Economia e Management <span>1 persona</span></h4>
+                <ul>
+                  <li>Antonio Musolesi</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Fisica e Scienze della Terra <span>1 persona</span></h4>
+                <ul>
+                  <li>Cristiano Guidorzi</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Medicina Traslazionale e per la Romagna <span>1 persona</span></h4>
+                <ul>
+                  <li>Tullio Golia D’Augè</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Studi Umanistici <span>1 persona</span></h4>
+                <ul>
+                  <li>Agostino Cera</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Research Manager <span>1 persona</span></h4>
+                <ul>
+                  <li>Francesco Forastieri</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </details>
+        <details class="iaunife-card" id="planning-and-search" data-search="Planning and Search Pianificazione automatica, ricerca euristica, scheduling, routing, decisioni sequenziali e ottimizzazione. planning search scheduling routing ottimizzazione Anita Gramigna heuristic search human aware planning Dipartimento di Ingegneria Gianluca Mazzini Marcello Bonfè Marco Gavanelli Dipartimento di Scienze dell’Ambiente e della Prevenzione Elisa Iacomini Pierpaola Pierucci Sergio Crovella Dipartimento di Scienze Mediche Alberto Jori Lorenza Occari Dipartimento di Economia e Management Enrico Deidda Gagliardo Dipartimento di Giurisprudenza Enrico Maestri Dipartimento di Matematica e Informatica Enrico Facca Dipartimento di Medicina Traslazionale e per la Romagna Lisa Lungaro Dipartimento di Neuroscienze e Riabilitazione Gianluca Aguiari Dipartimento di Scienze Chimiche, Farmaceutiche e Agrarie Alberto Ongaro Dipartimento di Scienze della Vita e Biotecnologie Monica Borgatti Dipartimento di Studi Umanistici Anita Gramigna Anita Gramigna heuristic search human aware planning Research Manager Francesco Forastieri Sede Centrale Linda Polastri Ufficio Scuole di Specializzazione Sanitarie Barbara Mari Ufficio Tirocini e placement Calin Cosmin Chelariu">
+          <summary>
+            <span>Planning and Search</span>
+            <span class="iaunife-count discreet">20 aderenti</span>
+          </summary>
+          <div class="iaunife-card-body">
+            <p class="iaunife-desc">Pianificazione automatica, ricerca euristica, scheduling, routing, decisioni sequenziali e ottimizzazione.</p>
+            <p class="iaunife-meta"><strong>20</strong> aderenti - <strong>15</strong> Dipartimenti/Uffici coinvolti.</p>
+            <div class="iaunife-tags"><span>planning</span><span>search</span><span>scheduling</span><span>routing</span><span>ottimizzazione</span></div>
+            <div class="iaunife-groups">
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Ingegneria <span>3 persone</span></h4>
+                <ul>
+                  <li>Gianluca Mazzini</li>
+                  <li>Marcello Bonfè</li>
+                  <li>Marco Gavanelli</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze dell’Ambiente e della Prevenzione <span>3 persone</span></h4>
+                <ul>
+                  <li>Elisa Iacomini</li>
+                  <li>Pierpaola Pierucci</li>
+                  <li>Sergio Crovella</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze Mediche <span>2 persone</span></h4>
+                <ul>
+                  <li>Alberto Jori</li>
+                  <li>Lorenza Occari</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Economia e Management <span>1 persona</span></h4>
+                <ul>
+                  <li>Enrico Deidda Gagliardo</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Giurisprudenza <span>1 persona</span></h4>
+                <ul>
+                  <li>Enrico Maestri</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Matematica e Informatica <span>1 persona</span></h4>
+                <ul>
+                  <li>Enrico Facca</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Medicina Traslazionale e per la Romagna <span>1 persona</span></h4>
+                <ul>
+                  <li>Lisa Lungaro</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Neuroscienze e Riabilitazione <span>1 persona</span></h4>
+                <ul>
+                  <li>Gianluca Aguiari</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze Chimiche, Farmaceutiche e Agrarie <span>1 persona</span></h4>
+                <ul>
+                  <li>Alberto Ongaro</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze della Vita e Biotecnologie <span>1 persona</span></h4>
+                <ul>
+                  <li>Monica Borgatti</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Studi Umanistici <span>1 persona</span></h4>
+                <ul>
+                  <li>Anita Gramigna</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Research Manager <span>1 persona</span></h4>
+                <ul>
+                  <li>Francesco Forastieri</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Sede Centrale <span>1 persona</span></h4>
+                <ul>
+                  <li>Linda Polastri</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Ufficio Scuole di Specializzazione Sanitarie <span>1 persona</span></h4>
+                <ul>
+                  <li>Barbara Mari</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Ufficio Tirocini e placement <span>1 persona</span></h4>
+                <ul>
+                  <li>Calin Cosmin Chelariu</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </details>
+        <details class="iaunife-card" id="natural-language-processing" data-search="Natural Language Processing Elaborazione del linguaggio naturale, Large Language Models, dialoghi conversazionali, traduzione, text mining e question answering. NLP LLM dialogo text mining traduzione Fabio Romanini qualita linguistica italiano conversazional ai dialogue systems discourse pragmatics lexical semantics natural language generation textual linguistics linguistica testuale Dipartimento di Ingegneria Andrea Conti Cesare Stefanelli Stefano Ciammarughi Dipartimento di Matematica e Informatica Cinzia Bisi Enrico Facca Fabrizio Riguzzi Dipartimento di Neuroscienze e Riabilitazione Alessandro D’Ausilio Gianluca Aguiari Martino Belvederi Murri Dipartimento di Giurisprudenza Enrico Maestri Marco Greggi Dipartimento di Medicina Traslazionale e per la Romagna Gaetano Scaramuzzo Michele Domenico Spampinato Dipartimento di Scienze Mediche Alberto Jori Lorenza Occari Dipartimento di Studi Umanistici Agostino Cera Fabio Romanini Fabio Romanini qualita linguistica italiano conversational ai discourse pragmatics lexical semantics natural language generation textual linguistics linguistica testuale Area Biblioteche Michele Donegatti Dipartimento di Scienze dell’Ambiente e della Prevenzione Elisa Iacomini Ufficio Scuole di Specializzazione Sanitarie Barbara Mari Ufficio Tirocini e placement Calin Cosmin Chelariu">
+          <summary>
+            <span>Natural Language Processing</span>
+            <span class="iaunife-count discreet">21 aderenti</span>
+          </summary>
+          <div class="iaunife-card-body">
+            <p class="iaunife-desc">Elaborazione del linguaggio naturale, Large Language Models, dialoghi conversazionali, traduzione, text mining e question answering.</p>
+            <p class="iaunife-meta"><strong>21</strong> aderenti - <strong>11</strong> Dipartimenti/Uffici coinvolti.</p>
+            <div class="iaunife-tags"><span>NLP</span><span>LLM</span><span>dialogo</span><span>text mining</span><span>traduzione</span></div>
+            <div class="iaunife-groups">
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Ingegneria <span>3 persone</span></h4>
+                <ul>
+                  <li>Andrea Conti</li>
+                  <li>Cesare Stefanelli</li>
+                  <li>Stefano Ciammarughi</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Matematica e Informatica <span>3 persone</span></h4>
+                <ul>
+                  <li>Cinzia Bisi</li>
+                  <li>Enrico Facca</li>
+                  <li>Fabrizio Riguzzi</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Neuroscienze e Riabilitazione <span>3 persone</span></h4>
+                <ul>
+                  <li>Alessandro D’Ausilio</li>
+                  <li>Gianluca Aguiari</li>
+                  <li>Martino Belvederi Murri</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Giurisprudenza <span>2 persone</span></h4>
+                <ul>
+                  <li>Enrico Maestri</li>
+                  <li>Marco Greggi</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Medicina Traslazionale e per la Romagna <span>2 persone</span></h4>
+                <ul>
+                  <li>Gaetano Scaramuzzo</li>
+                  <li>Michele Domenico Spampinato</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze Mediche <span>2 persone</span></h4>
+                <ul>
+                  <li>Alberto Jori</li>
+                  <li>Lorenza Occari</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Studi Umanistici <span>2 persone</span></h4>
+                <ul>
+                  <li>Agostino Cera</li>
+                  <li>Fabio Romanini</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Area Biblioteche <span>1 persona</span></h4>
+                <ul>
+                  <li>Michele Donegatti</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze dell’Ambiente e della Prevenzione <span>1 persona</span></h4>
+                <ul>
+                  <li>Elisa Iacomini</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Ufficio Scuole di Specializzazione Sanitarie <span>1 persona</span></h4>
+                <ul>
+                  <li>Barbara Mari</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Ufficio Tirocini e placement <span>1 persona</span></h4>
+                <ul>
+                  <li>Calin Cosmin Chelariu</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </details>
+        <details class="iaunife-card" id="multiagent-systems" data-search="Multiagent Systems Sistemi multi-agente, simulazione, coordinamento, cooperazione, social networks, voting e swarm intelligence. multi-agente simulazione coordinamento reti sociali Dipartimento di Ingegneria Andrea Conti Cesare Stefanelli Gianluca Mazzini Marco Gavanelli Raffaele Di Gregorio Stefano Ciammarughi Dipartimento di Matematica e Informatica Andrea Medaglia Enrico Facca Giacomo Dimarco Lorenzo Pareschi Mauro Tortonesi Dipartimento di Scienze dell’Ambiente e della Prevenzione Elisa Iacomini Giulia Bertaglia Pierpaola Pierucci Tania Tomasi Dipartimento di Giurisprudenza Enrico Maestri Marco Greggi Dipartimento di Neuroscienze e Riabilitazione Alessandro D’Ausilio Gianluca Aguiari Dipartimento di Scienze Mediche Alberto Jori Lorenza Occari Dipartimento di Economia e Management Beatrice Orlando Dipartimento di Scienze Chimiche, Farmaceutiche e Agrarie Alberto Ongaro Dipartimento di Scienze della Vita e Biotecnologie Monica Borgatti Ufficio Tirocini e placement Calin Cosmin Chelariu">
+          <summary>
+            <span>Multiagent Systems</span>
+            <span class="iaunife-count discreet">25 aderenti</span>
+          </summary>
+          <div class="iaunife-card-body">
+            <p class="iaunife-desc">Sistemi multi-agente, simulazione, coordinamento, cooperazione, social networks, voting e swarm intelligence.</p>
+            <p class="iaunife-meta"><strong>25</strong> aderenti - <strong>10</strong> Dipartimenti/Uffici coinvolti.</p>
+            <div class="iaunife-tags"><span>multi-agente</span><span>simulazione</span><span>coordinamento</span><span>reti sociali</span></div>
+            <div class="iaunife-groups">
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Ingegneria <span>6 persone</span></h4>
+                <ul>
+                  <li>Andrea Conti</li>
+                  <li>Cesare Stefanelli</li>
+                  <li>Gianluca Mazzini</li>
+                  <li>Marco Gavanelli</li>
+                  <li>Raffaele Di Gregorio</li>
+                  <li>Stefano Ciammarughi</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Matematica e Informatica <span>5 persone</span></h4>
+                <ul>
+                  <li>Andrea Medaglia</li>
+                  <li>Enrico Facca</li>
+                  <li>Giacomo Dimarco</li>
+                  <li>Lorenzo Pareschi</li>
+                  <li>Mauro Tortonesi</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze dell’Ambiente e della Prevenzione <span>4 persone</span></h4>
+                <ul>
+                  <li>Elisa Iacomini</li>
+                  <li>Giulia Bertaglia</li>
+                  <li>Pierpaola Pierucci</li>
+                  <li>Tania Tomasi</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Giurisprudenza <span>2 persone</span></h4>
+                <ul>
+                  <li>Enrico Maestri</li>
+                  <li>Marco Greggi</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Neuroscienze e Riabilitazione <span>2 persone</span></h4>
+                <ul>
+                  <li>Alessandro D’Ausilio</li>
+                  <li>Gianluca Aguiari</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze Mediche <span>2 persone</span></h4>
+                <ul>
+                  <li>Alberto Jori</li>
+                  <li>Lorenza Occari</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Economia e Management <span>1 persona</span></h4>
+                <ul>
+                  <li>Beatrice Orlando</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze Chimiche, Farmaceutiche e Agrarie <span>1 persona</span></h4>
+                <ul>
+                  <li>Alberto Ongaro</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze della Vita e Biotecnologie <span>1 persona</span></h4>
+                <ul>
+                  <li>Monica Borgatti</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Ufficio Tirocini e placement <span>1 persona</span></h4>
+                <ul>
+                  <li>Calin Cosmin Chelariu</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </details>
+        <details class="iaunife-card" id="machine-learning" data-search="Machine Learning Apprendimento automatico, deep learning, clustering, classificazione, regressione, federated learning, reinforcement learning e serie temporali. deep learning classificazione clustering reinforcement learning serie temporali Alessandro Gabbana Giovanni Di Domenico Anita Gramigna physics informed machine learning fluidodinamica deep learning tomografia active learning classification regression deep generative models neural network architectures deep reinforcement learning multimodal learning Dipartimento di Matematica e Informatica Andrea Medaglia Cinzia Bisi Enrico Facca Fabrizio Riguzzi Giacomo Dimarco Lorenzo Pareschi Luca Saluzzi Mauro Tortonesi Michele Fraccaroli Dipartimento di Ingegneria Andrea Conti Elena Benvenuti Emiliano Mucchi Evelina Lamma Gianluca Mazzini Mauro Venturini Dipartimento di Fisica e Scienze della Terra Alessandro Gabbana Cristiano Guidorzi Giovanni Di Domenico Mattia Bulla Rosa Brancaccio Alessandro Gabbana Giovanni Di Domenico active learning deep learning fluidodinamica physics informed machine learning tomografia neural networks graph based machine learning time series transfer learning Dipartimento di Neuroscienze e Riabilitazione Alessandro D’Ausilio Gianluca Aguiari Giorgio Rispoli Martino Belvederi Murri Dipartimento di Scienze dell’Ambiente e della Prevenzione Damiano Azzolini Giulia Bertaglia Lorenzo Caruso Sergio Crovella Dipartimento di Scienze Mediche Alberto Jori Lorenza Occari Marco Manfrini Dipartimento di Scienze Chimiche, Farmaceutiche e Agrarie Flavio Antonio Franchina Riccardo Zese Dipartimento di Scienze della Vita e Biotecnologie Andrea Benazzo Monica Borgatti Dipartimento di Economia e Management Antonio Musolesi Dipartimento di Giurisprudenza Enrico Maestri Dipartimento di Medicina Traslazionale e per la Romagna Gaetano Scaramuzzo Dipartimento di Studi Umanistici Anita Gramigna Anita Gramigna multimodal learning apprendimento multimodale Research Manager Francesco Forastieri">
+          <summary>
+            <span>Machine Learning</span>
+            <span class="iaunife-count discreet">40 aderenti</span>
+          </summary>
+          <div class="iaunife-card-body">
+            <p class="iaunife-desc">Apprendimento automatico, deep learning, clustering, classificazione, regressione, federated learning, reinforcement learning e serie temporali.</p>
+            <p class="iaunife-meta"><strong>40</strong> aderenti - <strong>13</strong> Dipartimenti/Uffici coinvolti.</p>
+            <div class="iaunife-tags"><span>deep learning</span><span>classificazione</span><span>clustering</span><span>reinforcement learning</span><span>serie temporali</span></div>
+            <div class="iaunife-groups">
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Matematica e Informatica <span>9 persone</span></h4>
+                <ul>
+                  <li>Andrea Medaglia</li>
+                  <li>Cinzia Bisi</li>
+                  <li>Enrico Facca</li>
+                  <li>Fabrizio Riguzzi</li>
+                  <li>Giacomo Dimarco</li>
+                  <li>Lorenzo Pareschi</li>
+                  <li>Luca Saluzzi</li>
+                  <li>Mauro Tortonesi</li>
+                  <li>Michele Fraccaroli</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Ingegneria <span>6 persone</span></h4>
+                <ul>
+                  <li>Andrea Conti</li>
+                  <li>Elena Benvenuti</li>
+                  <li>Emiliano Mucchi</li>
+                  <li>Evelina Lamma</li>
+                  <li>Gianluca Mazzini</li>
+                  <li>Mauro Venturini</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Fisica e Scienze della Terra <span>5 persone</span></h4>
+                <ul>
+                  <li>Alessandro Gabbana</li>
+                  <li>Cristiano Guidorzi</li>
+                  <li>Giovanni Di Domenico</li>
+                  <li>Mattia Bulla</li>
+                  <li>Rosa Brancaccio</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Neuroscienze e Riabilitazione <span>4 persone</span></h4>
+                <ul>
+                  <li>Alessandro D’Ausilio</li>
+                  <li>Gianluca Aguiari</li>
+                  <li>Giorgio Rispoli</li>
+                  <li>Martino Belvederi Murri</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze dell’Ambiente e della Prevenzione <span>4 persone</span></h4>
+                <ul>
+                  <li>Damiano Azzolini</li>
+                  <li>Giulia Bertaglia</li>
+                  <li>Lorenzo Caruso</li>
+                  <li>Sergio Crovella</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze Mediche <span>3 persone</span></h4>
+                <ul>
+                  <li>Alberto Jori</li>
+                  <li>Lorenza Occari</li>
+                  <li>Marco Manfrini</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze Chimiche, Farmaceutiche e Agrarie <span>2 persone</span></h4>
+                <ul>
+                  <li>Flavio Antonio Franchina</li>
+                  <li>Riccardo Zese</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze della Vita e Biotecnologie <span>2 persone</span></h4>
+                <ul>
+                  <li>Andrea Benazzo</li>
+                  <li>Monica Borgatti</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Economia e Management <span>1 persona</span></h4>
+                <ul>
+                  <li>Antonio Musolesi</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Giurisprudenza <span>1 persona</span></h4>
+                <ul>
+                  <li>Enrico Maestri</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Medicina Traslazionale e per la Romagna <span>1 persona</span></h4>
+                <ul>
+                  <li>Gaetano Scaramuzzo</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Studi Umanistici <span>1 persona</span></h4>
+                <ul>
+                  <li>Anita Gramigna</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Research Manager <span>1 persona</span></h4>
+                <ul>
+                  <li>Francesco Forastieri</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </details>
+        <details class="iaunife-card" id="knowledge-representation-and-reasoning" data-search="Knowledge Representation and Reasoning Rappresentazione della conoscenza, logiche, ontologie, knowledge graph, semantic web e ragionamento automatico. knowledge graph ontologie logiche semantic web reasoning Fabio Romanini argumentation textual linguistics argomentazione linguistica testuale Dipartimento di Ingegneria Andrea Conti Evelina Lamma Gianluca Mazzini Marco Gavanelli Dipartimento di Matematica e Informatica Cinzia Bisi Enrico Facca Fabrizio Riguzzi Dipartimento di Scienze Mediche Alberto Jori Andrea Menegatti Lorenza Occari Area Biblioteche Michele Donegatti Dipartimento di Giurisprudenza Enrico Maestri Dipartimento di Scienze Chimiche, Farmaceutiche e Agrarie Riccardo Zese Dipartimento di Scienze dell’Ambiente e della Prevenzione Damiano Azzolini Dipartimento di Studi Umanistici Fabio Romanini Fabio Romanini argumentation textual linguistics argomentazione Ufficio Scuole di Specializzazione Sanitarie Barbara Mari">
+          <summary>
+            <span>Knowledge Representation and Reasoning</span>
+            <span class="iaunife-count discreet">16 aderenti</span>
+          </summary>
+          <div class="iaunife-card-body">
+            <p class="iaunife-desc">Rappresentazione della conoscenza, logiche, ontologie, knowledge graph, semantic web e ragionamento automatico.</p>
+            <p class="iaunife-meta"><strong>16</strong> aderenti - <strong>9</strong> Dipartimenti/Uffici coinvolti.</p>
+            <div class="iaunife-tags"><span>knowledge graph</span><span>ontologie</span><span>logiche</span><span>semantic web</span><span>reasoning</span></div>
+            <div class="iaunife-groups">
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Ingegneria <span>4 persone</span></h4>
+                <ul>
+                  <li>Andrea Conti</li>
+                  <li>Evelina Lamma</li>
+                  <li>Gianluca Mazzini</li>
+                  <li>Marco Gavanelli</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Matematica e Informatica <span>3 persone</span></h4>
+                <ul>
+                  <li>Cinzia Bisi</li>
+                  <li>Enrico Facca</li>
+                  <li>Fabrizio Riguzzi</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze Mediche <span>3 persone</span></h4>
+                <ul>
+                  <li>Alberto Jori</li>
+                  <li>Andrea Menegatti</li>
+                  <li>Lorenza Occari</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Area Biblioteche <span>1 persona</span></h4>
+                <ul>
+                  <li>Michele Donegatti</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Giurisprudenza <span>1 persona</span></h4>
+                <ul>
+                  <li>Enrico Maestri</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze Chimiche, Farmaceutiche e Agrarie <span>1 persona</span></h4>
+                <ul>
+                  <li>Riccardo Zese</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze dell’Ambiente e della Prevenzione <span>1 persona</span></h4>
+                <ul>
+                  <li>Damiano Azzolini</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Studi Umanistici <span>1 persona</span></h4>
+                <ul>
+                  <li>Fabio Romanini</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Ufficio Scuole di Specializzazione Sanitarie <span>1 persona</span></h4>
+                <ul>
+                  <li>Barbara Mari</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </details>
+        <details class="iaunife-card" id="intelligent-robotics" data-search="Intelligent Robotics Robotica intelligente, interazione uomo-robot, navigazione, controllo, robot learning, manipolazione e sistemi multi-robot. robotica HRI navigazione robot learning manipolazione Dipartimento di Ingegneria Andrea Conti Marcello Bonfè Nicola Uba Raffaele Di Gregorio Dipartimento di Medicina Traslazionale e per la Romagna Angeli Christy Yu Luca Lombardo Massimo Busin Dipartimento di Matematica e Informatica Cinzia Bisi Enrico Facca Dipartimento di Scienze Mediche Alberto Jori Lorenza Occari Dipartimento di Economia e Management Antonio Musolesi Dipartimento di Giurisprudenza Enrico Maestri Dipartimento di Neuroscienze e Riabilitazione Alessandro D’Ausilio Research Manager Francesco Forastieri Sede Centrale Linda Polastri">
+          <summary>
+            <span>Intelligent Robotics</span>
+            <span class="iaunife-count discreet">16 aderenti</span>
+          </summary>
+          <div class="iaunife-card-body">
+            <p class="iaunife-desc">Robotica intelligente, interazione uomo-robot, navigazione, controllo, robot learning, manipolazione e sistemi multi-robot.</p>
+            <p class="iaunife-meta"><strong>16</strong> aderenti - <strong>9</strong> Dipartimenti/Uffici coinvolti.</p>
+            <div class="iaunife-tags"><span>robotica</span><span>HRI</span><span>navigazione</span><span>robot learning</span><span>manipolazione</span></div>
+            <div class="iaunife-groups">
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Ingegneria <span>4 persone</span></h4>
+                <ul>
+                  <li>Andrea Conti</li>
+                  <li>Marcello Bonfè</li>
+                  <li>Nicola Uba</li>
+                  <li>Raffaele Di Gregorio</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Medicina Traslazionale e per la Romagna <span>3 persone</span></h4>
+                <ul>
+                  <li>Angeli Christy Yu</li>
+                  <li>Luca Lombardo</li>
+                  <li>Massimo Busin</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Matematica e Informatica <span>2 persone</span></h4>
+                <ul>
+                  <li>Cinzia Bisi</li>
+                  <li>Enrico Facca</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze Mediche <span>2 persone</span></h4>
+                <ul>
+                  <li>Alberto Jori</li>
+                  <li>Lorenza Occari</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Economia e Management <span>1 persona</span></h4>
+                <ul>
+                  <li>Antonio Musolesi</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Giurisprudenza <span>1 persona</span></h4>
+                <ul>
+                  <li>Enrico Maestri</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Neuroscienze e Riabilitazione <span>1 persona</span></h4>
+                <ul>
+                  <li>Alessandro D’Ausilio</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Research Manager <span>1 persona</span></h4>
+                <ul>
+                  <li>Francesco Forastieri</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Sede Centrale <span>1 persona</span></h4>
+                <ul>
+                  <li>Linda Polastri</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </details>
+        <details class="iaunife-card" id="humans-and-ai" data-search="Humans and AI Interazione uomo-macchina, user experience, sistemi human-in-the-loop, AI in education e collaborazione uomo-IA. HCI human-in-the-loop UX education collaborazione Silvia Zanazzi computer aided education human computer interaction inclusione disabilita ai education didattica IA Dipartimento di Neuroscienze e Riabilitazione Alessandro D’Ausilio Caterina Ferri Laila Craighero Lisa Bortolotti Martino Belvederi Murri Dipartimento di Economia e Management Antonio Musolesi Beatrice Orlando Enrico Bracci Dipartimento di Giurisprudenza Costanza Bernasconi Enrico Maestri Marco Greggi Dipartimento di Medicina Traslazionale e per la Romagna Federico Baraldi Luca Lombardo Michele Domenico Spampinato Dipartimento di Scienze dell’Ambiente e della Prevenzione Lorenzo Caruso Mauro Vaccarezza Pierpaola Pierucci Dipartimento di Scienze Mediche Alberto Jori Andrea Menegatti Lorenza Occari Dipartimento di Ingegneria Marcello Bonfè Marco Gavanelli Dipartimento di Matematica e Informatica Enrico Facca Mauro Tortonesi Dipartimento di Studi Umanistici Roberto Formisano Silvia Zanazzi Silvia Zanazzi computer aided education human computer interaction ai in education didattica inclusione disabilita Dipartimento di Scienze Chimiche, Farmaceutiche e Agrarie Alberto Ongaro Ufficio Scuole di Specializzazione Sanitarie Barbara Mari Ufficio Tirocini e placement Calin Cosmin Chelariu">
+          <summary>
+            <span>Humans and AI</span>
+            <span class="iaunife-count discreet">29 aderenti</span>
+          </summary>
+          <div class="iaunife-card-body">
+            <p class="iaunife-desc">Interazione uomo-macchina, user experience, sistemi human-in-the-loop, AI in education e collaborazione uomo-IA.</p>
+            <p class="iaunife-meta"><strong>29</strong> aderenti - <strong>12</strong> Dipartimenti/Uffici coinvolti.</p>
+            <div class="iaunife-tags"><span>HCI</span><span>human-in-the-loop</span><span>UX</span><span>education</span><span>collaborazione</span></div>
+            <div class="iaunife-groups">
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Neuroscienze e Riabilitazione <span>5 persone</span></h4>
+                <ul>
+                  <li>Alessandro D’Ausilio</li>
+                  <li>Caterina Ferri</li>
+                  <li>Laila Craighero</li>
+                  <li>Lisa Bortolotti</li>
+                  <li>Martino Belvederi Murri</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Economia e Management <span>3 persone</span></h4>
+                <ul>
+                  <li>Antonio Musolesi</li>
+                  <li>Beatrice Orlando</li>
+                  <li>Enrico Bracci</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Giurisprudenza <span>3 persone</span></h4>
+                <ul>
+                  <li>Costanza Bernasconi</li>
+                  <li>Enrico Maestri</li>
+                  <li>Marco Greggi</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Medicina Traslazionale e per la Romagna <span>3 persone</span></h4>
+                <ul>
+                  <li>Federico Baraldi</li>
+                  <li>Luca Lombardo</li>
+                  <li>Michele Domenico Spampinato</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze dell’Ambiente e della Prevenzione <span>3 persone</span></h4>
+                <ul>
+                  <li>Lorenzo Caruso</li>
+                  <li>Mauro Vaccarezza</li>
+                  <li>Pierpaola Pierucci</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze Mediche <span>3 persone</span></h4>
+                <ul>
+                  <li>Alberto Jori</li>
+                  <li>Andrea Menegatti</li>
+                  <li>Lorenza Occari</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Ingegneria <span>2 persone</span></h4>
+                <ul>
+                  <li>Marcello Bonfè</li>
+                  <li>Marco Gavanelli</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Matematica e Informatica <span>2 persone</span></h4>
+                <ul>
+                  <li>Enrico Facca</li>
+                  <li>Mauro Tortonesi</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Studi Umanistici <span>2 persone</span></h4>
+                <ul>
+                  <li>Roberto Formisano</li>
+                  <li>Silvia Zanazzi</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze Chimiche, Farmaceutiche e Agrarie <span>1 persona</span></h4>
+                <ul>
+                  <li>Alberto Ongaro</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Ufficio Scuole di Specializzazione Sanitarie <span>1 persona</span></h4>
+                <ul>
+                  <li>Barbara Mari</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Ufficio Tirocini e placement <span>1 persona</span></h4>
+                <ul>
+                  <li>Calin Cosmin Chelariu</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </details>
+        <details class="iaunife-card" id="game-theory-and-economic-paradigms" data-search="Game Theory and Economic Paradigms Teoria dei giochi, negoziazione, giochi cooperativi e non cooperativi, aggregazione delle preferenze e value alignment. game theory negoziazione cooperazione preferenze Dipartimento di Scienze Mediche Alberto Jori Lorenza Occari Dipartimento di Matematica e Informatica Enrico Facca Dipartimento di Scienze dell’Ambiente e della Prevenzione Elisa Iacomini">
+          <summary>
+            <span>Game Theory and Economic Paradigms</span>
+            <span class="iaunife-count discreet">4 aderenti</span>
+          </summary>
+          <div class="iaunife-card-body">
+            <p class="iaunife-desc">Teoria dei giochi, negoziazione, giochi cooperativi e non cooperativi, aggregazione delle preferenze e value alignment.</p>
+            <p class="iaunife-meta"><strong>4</strong> aderenti - <strong>3</strong> Dipartimenti/Uffici coinvolti.</p>
+            <div class="iaunife-tags"><span>game theory</span><span>negoziazione</span><span>cooperazione</span><span>preferenze</span></div>
+            <div class="iaunife-groups">
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze Mediche <span>2 persone</span></h4>
+                <ul>
+                  <li>Alberto Jori</li>
+                  <li>Lorenza Occari</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Matematica e Informatica <span>1 persona</span></h4>
+                <ul>
+                  <li>Enrico Facca</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze dell’Ambiente e della Prevenzione <span>1 persona</span></h4>
+                <ul>
+                  <li>Elisa Iacomini</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </details>
+        <details class="iaunife-card" id="data-mining" data-search="Data Mining Big data, mining di dati eterogenei, data stream, database intelligenti, visualizzazione e information retrieval. big data data mining database stream visualizzazione Dipartimento di Ingegneria Evelina Lamma Gianluca Mazzini Mauro Venturini Nicola Uba Dipartimento di Matematica e Informatica Cinzia Bisi Enrico Facca Mauro Tortonesi Dipartimento di Neuroscienze e Riabilitazione Alessandro D’Ausilio Gianluca Aguiari Giorgio Rispoli Dipartimento di Medicina Traslazionale e per la Romagna Federico Baraldi Luca Urso Dipartimento di Scienze dell’Ambiente e della Prevenzione Lorenzo Caruso Sergio Crovella Dipartimento di Scienze Mediche Alberto Jori Lorenza Occari Dipartimento di Giurisprudenza Marco Greggi Dipartimento di Scienze Chimiche, Farmaceutiche e Agrarie Flavio Antonio Franchina Dipartimento di Scienze della Vita e Biotecnologie Monica Borgatti">
+          <summary>
+            <span>Data Mining</span>
+            <span class="iaunife-count discreet">19 aderenti</span>
+          </summary>
+          <div class="iaunife-card-body">
+            <p class="iaunife-desc">Big data, mining di dati eterogenei, data stream, database intelligenti, visualizzazione e information retrieval.</p>
+            <p class="iaunife-meta"><strong>19</strong> aderenti - <strong>9</strong> Dipartimenti/Uffici coinvolti.</p>
+            <div class="iaunife-tags"><span>big data</span><span>data mining</span><span>database</span><span>stream</span><span>visualizzazione</span></div>
+            <div class="iaunife-groups">
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Ingegneria <span>4 persone</span></h4>
+                <ul>
+                  <li>Evelina Lamma</li>
+                  <li>Gianluca Mazzini</li>
+                  <li>Mauro Venturini</li>
+                  <li>Nicola Uba</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Matematica e Informatica <span>3 persone</span></h4>
+                <ul>
+                  <li>Cinzia Bisi</li>
+                  <li>Enrico Facca</li>
+                  <li>Mauro Tortonesi</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Neuroscienze e Riabilitazione <span>3 persone</span></h4>
+                <ul>
+                  <li>Alessandro D’Ausilio</li>
+                  <li>Gianluca Aguiari</li>
+                  <li>Giorgio Rispoli</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Medicina Traslazionale e per la Romagna <span>2 persone</span></h4>
+                <ul>
+                  <li>Federico Baraldi</li>
+                  <li>Luca Urso</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze dell’Ambiente e della Prevenzione <span>2 persone</span></h4>
+                <ul>
+                  <li>Lorenzo Caruso</li>
+                  <li>Sergio Crovella</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze Mediche <span>2 persone</span></h4>
+                <ul>
+                  <li>Alberto Jori</li>
+                  <li>Lorenza Occari</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Giurisprudenza <span>1 persona</span></h4>
+                <ul>
+                  <li>Marco Greggi</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze Chimiche, Farmaceutiche e Agrarie <span>1 persona</span></h4>
+                <ul>
+                  <li>Flavio Antonio Franchina</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze della Vita e Biotecnologie <span>1 persona</span></h4>
+                <ul>
+                  <li>Monica Borgatti</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </details>
+        <details class="iaunife-card" id="constraints-and-satisfiability" data-search="Constraints and Satisfiability Programmazione a vincoli, ottimizzazione vincolata, satisfiability, SMT, solvers e knowledge compilation. constraints satisfiability SMT solvers ottimizzazione Dipartimento di Ingegneria Andrea Conti Evelina Lamma Marco Gavanelli Dipartimento di Matematica e Informatica Cinzia Bisi Enrico Facca Dipartimento di Scienze Mediche Alberto Jori Lorenza Occari Dipartimento di Fisica e Scienze della Terra Rosa Brancaccio Dipartimento di Scienze Chimiche, Farmaceutiche e Agrarie Riccardo Zese Dipartimento di Scienze dell’Ambiente e della Prevenzione Damiano Azzolini">
+          <summary>
+            <span>Constraints and Satisfiability</span>
+            <span class="iaunife-count discreet">10 aderenti</span>
+          </summary>
+          <div class="iaunife-card-body">
+            <p class="iaunife-desc">Programmazione a vincoli, ottimizzazione vincolata, satisfiability, SMT, solvers e knowledge compilation.</p>
+            <p class="iaunife-meta"><strong>10</strong> aderenti - <strong>6</strong> Dipartimenti/Uffici coinvolti.</p>
+            <div class="iaunife-tags"><span>constraints</span><span>satisfiability</span><span>SMT</span><span>solvers</span><span>ottimizzazione</span></div>
+            <div class="iaunife-groups">
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Ingegneria <span>3 persone</span></h4>
+                <ul>
+                  <li>Andrea Conti</li>
+                  <li>Evelina Lamma</li>
+                  <li>Marco Gavanelli</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Matematica e Informatica <span>2 persone</span></h4>
+                <ul>
+                  <li>Cinzia Bisi</li>
+                  <li>Enrico Facca</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze Mediche <span>2 persone</span></h4>
+                <ul>
+                  <li>Alberto Jori</li>
+                  <li>Lorenza Occari</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Fisica e Scienze della Terra <span>1 persona</span></h4>
+                <ul>
+                  <li>Rosa Brancaccio</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze Chimiche, Farmaceutiche e Agrarie <span>1 persona</span></h4>
+                <ul>
+                  <li>Riccardo Zese</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze dell’Ambiente e della Prevenzione <span>1 persona</span></h4>
+                <ul>
+                  <li>Damiano Azzolini</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </details>
+        <details class="iaunife-card" id="computer-vision" data-search="Computer Vision Visione artificiale, imaging medico e biologico, 3D vision, generazione e retrieval di immagini/video, segmentazione e object detection. computer vision imaging 3D segmentazione object detection Giovanni Di Domenico tomografia machine learning for computer vision medical biological imaging deep learning tomography Dipartimento di Ingegneria Andrea Conti Evelina Lamma Marcello Bonfè Marco Gavanelli Nicola Uba Dipartimento di Medicina Traslazionale e per la Romagna Federico Baraldi Luca Urso Lucia Carmela Cosenza Massimo Guidoboni Dipartimento di Neuroscienze e Riabilitazione Alessandro D’Ausilio Gianluca Aguiari Giorgio Rispoli Dipartimento di Scienze dell’Ambiente e della Prevenzione Lorenzo Caruso Mauro Vaccarezza Sergio Crovella Dipartimento di Fisica e Scienze della Terra Giovanni Di Domenico Rosa Brancaccio Giovanni Di Domenico tomografia tomography medical biological imaging machine learning for computer vision deep learning imaging Dipartimento di Matematica e Informatica Cinzia Bisi Michele Fraccaroli Dipartimento di Scienze Mediche Alberto Jori Lorenza Occari Dipartimento di Scienze Chimiche, Farmaceutiche e Agrarie Riccardo Zese Dipartimento di Scienze della Vita e Biotecnologie Monica Borgatti Dipartimento di Studi Umanistici Micaela Latini Research Manager Francesco Forastieri">
+          <summary>
+            <span>Computer Vision</span>
+            <span class="iaunife-count discreet">25 aderenti</span>
+          </summary>
+          <div class="iaunife-card-body">
+            <p class="iaunife-desc">Visione artificiale, imaging medico e biologico, 3D vision, generazione e retrieval di immagini/video, segmentazione e object detection.</p>
+            <p class="iaunife-meta"><strong>25</strong> aderenti - <strong>11</strong> Dipartimenti/Uffici coinvolti.</p>
+            <div class="iaunife-tags"><span>computer vision</span><span>imaging</span><span>3D</span><span>segmentazione</span><span>object detection</span></div>
+            <div class="iaunife-groups">
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Ingegneria <span>5 persone</span></h4>
+                <ul>
+                  <li>Andrea Conti</li>
+                  <li>Evelina Lamma</li>
+                  <li>Marcello Bonfè</li>
+                  <li>Marco Gavanelli</li>
+                  <li>Nicola Uba</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Medicina Traslazionale e per la Romagna <span>4 persone</span></h4>
+                <ul>
+                  <li>Federico Baraldi</li>
+                  <li>Luca Urso</li>
+                  <li>Lucia Carmela Cosenza</li>
+                  <li>Massimo Guidoboni</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Neuroscienze e Riabilitazione <span>3 persone</span></h4>
+                <ul>
+                  <li>Alessandro D’Ausilio</li>
+                  <li>Gianluca Aguiari</li>
+                  <li>Giorgio Rispoli</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze dell’Ambiente e della Prevenzione <span>3 persone</span></h4>
+                <ul>
+                  <li>Lorenzo Caruso</li>
+                  <li>Mauro Vaccarezza</li>
+                  <li>Sergio Crovella</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Fisica e Scienze della Terra <span>2 persone</span></h4>
+                <ul>
+                  <li>Giovanni Di Domenico</li>
+                  <li>Rosa Brancaccio</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Matematica e Informatica <span>2 persone</span></h4>
+                <ul>
+                  <li>Cinzia Bisi</li>
+                  <li>Michele Fraccaroli</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze Mediche <span>2 persone</span></h4>
+                <ul>
+                  <li>Alberto Jori</li>
+                  <li>Lorenza Occari</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze Chimiche, Farmaceutiche e Agrarie <span>1 persona</span></h4>
+                <ul>
+                  <li>Riccardo Zese</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze della Vita e Biotecnologie <span>1 persona</span></h4>
+                <ul>
+                  <li>Monica Borgatti</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Studi Umanistici <span>1 persona</span></h4>
+                <ul>
+                  <li>Micaela Latini</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Research Manager <span>1 persona</span></h4>
+                <ul>
+                  <li>Francesco Forastieri</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </details>
+        <details class="iaunife-card" id="neuro-inspired-computing" data-search="Neuro-inspired Computing Computational neuroscience, sistemi cognitivi brain-inspired, neural coding, learning and plasticity e interazione con neurotecnologie. neuroscienze brain-inspired neural coding plasticità Anita Gramigna brain inspired cognitive systems neuroscienze cognitive science Dipartimento di Neuroscienze e Riabilitazione Alessandro D’Ausilio Martino Belvederi Murri Dipartimento di Scienze Mediche Alberto Jori Lorenza Occari Dipartimento di Matematica e Informatica Enrico Facca Dipartimento di Medicina Traslazionale e per la Romagna Tullio Golia D’Augè Dipartimento di Scienze dell’Ambiente e della Prevenzione Lorenzo Caruso Dipartimento di Studi Umanistici Anita Gramigna Anita Gramigna brain inspired cognitive systems sistemi cognitivi brain inspired neuroscienze">
+          <summary>
+            <span>Neuro-inspired Computing</span>
+            <span class="iaunife-count discreet">8 aderenti</span>
+          </summary>
+          <div class="iaunife-card-body">
+            <p class="iaunife-desc">Computational neuroscience, sistemi cognitivi brain-inspired, neural coding, learning and plasticity e interazione con neurotecnologie.</p>
+            <p class="iaunife-meta"><strong>8</strong> aderenti - <strong>6</strong> Dipartimenti/Uffici coinvolti.</p>
+            <div class="iaunife-tags"><span>neuroscienze</span><span>brain-inspired</span><span>neural coding</span><span>plasticità</span></div>
+            <div class="iaunife-groups">
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Neuroscienze e Riabilitazione <span>2 persone</span></h4>
+                <ul>
+                  <li>Alessandro D’Ausilio</li>
+                  <li>Martino Belvederi Murri</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze Mediche <span>2 persone</span></h4>
+                <ul>
+                  <li>Alberto Jori</li>
+                  <li>Lorenza Occari</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Matematica e Informatica <span>1 persona</span></h4>
+                <ul>
+                  <li>Enrico Facca</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Medicina Traslazionale e per la Romagna <span>1 persona</span></h4>
+                <ul>
+                  <li>Tullio Golia D’Augè</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Scienze dell’Ambiente e della Prevenzione <span>1 persona</span></h4>
+                <ul>
+                  <li>Lorenzo Caruso</li>
+                </ul>
+              </section>
+              <section class="iaunife-dept">
+                <h4>Dipartimento di Studi Umanistici <span>1 persona</span></h4>
+                <ul>
+                  <li>Anita Gramigna</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+
+  </div>
+  <script>
+    /* IA@unife - ricerca competenze estesa.
+       Versione pensata per la pagina Plone 6 con le schede .iaunife-card.
+       La ricerca usa sia il testo visibile sia keyword tecniche aggiuntive,
+       in particolare per Dipartimento di Ingegneria e Dipartimento di Matematica e Informatica. */
+    (function () {
+      var MACROAREA_KEYWORDS = {
+        'humanities-economics-law': [
+          'economia del lavoro automazione competenze skills labour economics automation skills',
+          'innovation economics piattaforme digitali digital platforms public economics policy evaluation impact cost-benefit',
+          'finance fintech risk management antitrust platform regulation competition',
+          'ai regulation compliance eu ai act gdpr data protection privacy law',
+          'intellectual property copyright liability product safety autonomous systems',
+          'digital humanities cultural heritage filosofia tecnologia epistemologia semiotics',
+          'sociology communication media misinformation computational social science digital democracy',
+          'educational technology ai in education social cognition human ai interaction',
+          'public value public policy public services tax planning tax avoidance tax litigation',
+          'digital justice lex digitalis responsabilita liability equity alignment problem'
+        ].join(' '),
+        'fairness-ethics-and-trust': [
+          'accountability responsible ai explainability interpretability fairness bias',
+          'privacy security safety robustness standards certification transparency trust',
+          'machine ethics morality value based ai value alignment robot rights',
+          'ai for social good societal impacts environmental impacts',
+          'etica responsabilita affidabilita sicurezza robustezza equita trasparenza fiducia'
+        ].join(' '),
+        'applications': [
+          'aerospace artificial life arts creativity bioinformatics blockchain cyber security databases',
+          'energy environment sustainability hardware health medicine internet of things iot life sciences',
+          'marketing mobility neuroscience physical sciences quantum computing real-time systems software engineering',
+          'smart cities urban planning sports transportation web network science',
+          'manufacturing manifattura diagnosi prognosi macchinari industriali industrial machinery predictive maintenance',
+          'radiomica radiogenomica radiomics radiogenomics drug discovery pharmacology clinical diagnosis',
+          'population genomics evolutionary demographic inference food traceability cultural heritage',
+          'processi amministrativi efficientamento administrative processes management public policy public services',
+          'applicazioni salute ambiente energia industria servizi mobilita reti sensori database cybersecurity'
+        ].join(' '),
+        'uncertainty-in-ai': [
+          'approximate inference bayesian networks causality decision utility theory fuzzy sets systems',
+          'graphical models non probabilistic models probabilistic modelling probabilistic programming',
+          'randomised algorithms sequential decision making stochastic models probabilistic inference',
+          'stochastic optimisation optimization uncertainty representations spatial temporal models',
+          'modelli probabilistici inferenza bayesiana causalita incertezza ottimizzazione stocastica',
+          'processi decisionali modelli grafici programmazione probabilistica teoria della decisione'
+        ].join(' '),
+        'planning-and-search': [
+          'activity recognition plan recognition classical planning combinatorial search optimisation optimization',
+          'conformant contingent adversarial planning continual online real-time planning heuristic search local search',
+          'markov decision processes mdp mixed discrete continuous planning partially observable unobservable domains',
+          'plan execution monitoring repair planning machine learning planning under uncertainty routing scheduling',
+          'search machine learning pianificazione automatica ricerca euristica scheduling instradamento routing',
+          'ottimizzazione combinatoria decisioni sequenziali pianificazione incertezza'
+        ].join(' '),
+        'natural-language-processing': [
+          'conversational ai dialogue systems discourse pragmatics information extraction language grounding',
+          'large language models llm lexical semantics cognitive modelling psycholinguistics machine learning for nlp',
+          'machine translation natural language generation nlg ontology induction from text question answering qa',
+          'sentence level semantics textual inference speech multimodality summarisation summarization syntax parsing',
+          'text mining vision and language language and vision prompt generative ai',
+          'linguaggio naturale traduzione automatica estrazione informazione semantica lessicale dialogo conversazionale',
+          'modelli linguistici generativi text mining question answering'
+        ].join(' '),
+        'multiagent-systems': [
+          'agent based simulation complex systems agent theories models communication coordination collaboration',
+          'computational social choice organisations institutions norms distributed problem solving engineering multiagent systems',
+          'mechanism design multiagent learning multiagent planning social networks swarm intelligence voting theory',
+          'coalition formation cooperative games agenti simulazione sistemi complessi coordinamento cooperazione',
+          'reti sociali scelta sociale voto swarm intelligenza collettiva'
+        ].join(' '),
+        'machine-learning': [
+          'active learning automated learning hyperparameter tuning bayesian learning causal learning classification regression',
+          'clustering deep generative models auto encoders autoencoders deep learning theory neural network algorithms',
+          'deep neural network architectures deep reinforcement learning dimensionality reduction feature selection',
+          'distributed machine learning efficient methods ensemble methods evaluation analysis evolutionary learning',
+          'federated learning genetic algorithms graph based machine learning kernel methods learning theory',
+          'model adaptation compression distillation multimodal learning neuro symbolic methods optimisation optimization in machine learning',
+          'privacy aware machine learning quantum machine learning reinforcement learning algorithms theory',
+          'relational learning representation learning semi supervised learning time series data streams',
+          'transfer learning domain adaptation multi task learning unsupervised self supervised learning',
+          'pinn pinns physics informed neural networks mathematical foundations foundations of machine learning',
+          'apprendimento automatico reti neurali deep learning classificazione regressione clustering',
+          'apprendimento federato distribuito rinforzo serie temporali grafi compressione modelli distillazione'
+        ].join(' '),
+        'knowledge-representation-and-reasoning': [
+          'abductive reasoning diagnosis answer set programming asp argumentation automated reasoning theorem proving',
+          'belief revision update merging case based reasoning commonsense reasoning description logics',
+          'geometric spatial temporal reasoning knowledge acquisition knowledge graphs open linked data',
+          'knowledge representation languages logic foundations non monotonic reasoning ontologies preferences',
+          'qualitative reasoning reasoning about action change reasoning about knowledge beliefs semantic web verification',
+          'logic programming rappresentazione conoscenza ragionamento automatico ontologie grafi di conoscenza',
+          'logiche descrittive semantic web verifica programmazione logica'
+        ].join(' '),
+        'intelligent-robotics': [
+          'behaviour learning control robotics cognitive robotics human robot interaction hri',
+          'localisation localization mapping navigation slam machine learning for robotics',
+          'multimodal perception sensor fusion multi robot systems optimisation optimization for robotics',
+          'robot manipulation robot planning scheduling robot learning autonomous robots',
+          'robotica intelligente controllo navigazione manipolazione sensori percezione multimodale robot collaborativi'
+        ].join(' '),
+        'humans-and-ai': [
+          'cognitive modelling computer aided education human aware planning behaviour prediction',
+          'human computation crowdsourcing human computer interaction hci human in the loop systems',
+          'human machine interaction human robot agent interaction intelligent virtual agents',
+          'learning human values preferences planning decision support human machine teams',
+          'reinforcement learning with human feedback rlhf understanding people user experience usability',
+          'user modelling personalisation personalization intelligent tutoring systems its ai in education',
+          'interazione uomo macchina uomo computer uomo robot esperienza utente personalizzazione didattica'
+        ].join(' '),
+        'game-theory-and-economic-paradigms': [
+          'auctions mechanism design bargaining negotiation behavioural game theory coalition formation cooperative games',
+          'evolutionary game theory matching allocation non cooperative games equilibrium concepts',
+          'preference aggregation value alignment teoria dei giochi negoziazione aste coalizioni equilibrio preferenze'
+        ].join(' '),
+        'data-mining': [
+          'anomaly outlier detection big data scalability data compression data stream mining',
+          'data visualisation visualization summarisation summarization graph mining social network analysis community mining',
+          'information retrieval intelligent database systems mining heterogeneous data semi structured data',
+          'mining spatial temporal data mining visual multimedia multimodal data recommender systems',
+          'rule mining pattern mining web search pca feature extraction',
+          'data mining basi dati intelligenti visualizzazione dati ricerca informazione anomalie stream dati grafi'
+        ].join(' '),
+        'constraints-and-satisfiability': [
+          'constraint learning acquisition constraint optimisation optimization constraint programming constraint satisfaction csp',
+          'distributed csp dynamic programming global constraints inductive co inductive logic programming',
+          'knowledge compilation logic programming mixed discrete continuous optimisation optimization',
+          'satisfiability sat satisfiability modulo theories smt solvers tools',
+          'programmazione a vincoli ottimizzazione vincolata soddisfacibilita solutori vincoli globali'
+        ].join(' '),
+        'computer-vision': [
+          '3d computer vision computer vision theory explainability in computer vision',
+          'face gesture pose recognition image video generation image video retrieval language vision',
+          'machine learning for computer vision medical biological imaging motion tracking',
+          'object detection categorisation categorization scene analysis understanding segmentation grouping shape analysis',
+          'video understanding activity analysis visual reasoning symbolic representation',
+          'visione artificiale immagini video segmentazione riconoscimento oggetti imaging medico biologico radiomica'
+        ].join(' '),
+        'neuro-inspired-computing': [
+          'computational neuroscience brain inspired cognitive systems neuromorphic engineering neural coding',
+          'learning plasticity neurotechnologies neuroscienze computazionali sistemi cognitivi brain inspired',
+          'codifica neurale plasticita neurotecnologie modelli neuro ispirati'
+        ].join(' ')
+      };
+
+      var DEPT_KEYWORDS = {
+        'applications|dipartimento di ingegneria': 'blockchain cyber security privacy databases energy sustainability hardware health medicine iot mobility physical sciences quantum computing real time systems software engineering transportation web network science industrial diagnosis prognosis macchinari industriali predictive maintenance',
+        'applications|dipartimento di matematica e informatica': 'aerospace bioinformatics blockchain energy environment health medicine internet of things life sciences physical sciences quantum computing real time systems software engineering ai manufacturing manifattura mathematical models simulation',
+        'uncertainty-in-ai|dipartimento di ingegneria': 'approximate inference bayesian networks decision utility theory fuzzy sets probabilistic modelling probabilistic programming randomised algorithms sequential decision making stochastic optimisation uncertainty representations',
+        'uncertainty-in-ai|dipartimento di matematica e informatica': 'bayesian networks graphical models probabilistic modelling probabilistic programming stochastic models probabilistic inference stochastic optimisation uncertainty representations mathematical uncertainty',
+        'planning-and-search|dipartimento di ingegneria': 'classical planning combinatorial search optimisation local search markov decision processes mdp mixed discrete continuous planning routing scheduling planning under uncertainty',
+        'planning-and-search|dipartimento di matematica e informatica': 'partially observable unobservable domains planning under uncertainty search planning optimisation',
+        'natural-language-processing|dipartimento di ingegneria': 'information extraction large language models llm machine translation nlp language technologies',
+        'natural-language-processing|dipartimento di matematica e informatica': 'large language models llm lexical semantics vision and language nlp semantics',
+        'multiagent-systems|dipartimento di ingegneria': 'communication coordination collaboration institutions norms distributed problem solving mechanism design multiagent learning multiagent planning engineering multiagent systems',
+        'multiagent-systems|dipartimento di matematica e informatica': 'agent based simulation complex systems computational social choice distributed problem solving social networks swarm intelligence voting theory multiagent planning',
+        'machine-learning|dipartimento di ingegneria': 'bayesian learning classification regression clustering deep generative models auto encoders deep neural network algorithms architectures deep reinforcement learning distributed machine learning federated learning ensemble methods quantum machine learning time series data streams anomaly detection industrial diagnosis prognosis macchinari industriali',
+        'machine-learning|dipartimento di matematica e informatica': 'classification regression clustering deep learning theory deep neural network algorithms architectures deep reinforcement learning distributed machine learning efficient methods evolutionary learning federated learning genetic algorithms graph based machine learning kernel methods model compression distillation multimodal learning neuro symbolic methods optimisation in machine learning quantum machine learning reinforcement learning algorithms theory relational learning semi supervised learning time series unsupervised self supervised learning pinns physics informed neural networks mathematical foundations foundations of machine learning',
+        'knowledge-representation-and-reasoning|dipartimento di ingegneria': 'abductive reasoning diagnosis argumentation automated reasoning theorem proving belief revision description logics knowledge representation languages logic foundations non monotonic reasoning ontologies preferences semantic web verification',
+        'knowledge-representation-and-reasoning|dipartimento di matematica e informatica': 'answer set programming asp description logics geometric spatial temporal reasoning knowledge graphs open linked data knowledge representation languages logic foundations qualitative reasoning',
+        'intelligent-robotics|dipartimento di ingegneria': 'behaviour learning control cognitive robotics human robot interaction localisation mapping navigation slam machine learning for robotics multimodal perception sensor fusion multi robot systems robot manipulation robot planning scheduling optimisation for robotics',
+        'intelligent-robotics|dipartimento di matematica e informatica': 'human robot interaction machine learning for robotics optimisation for robotics robot learning robotics',
+        'humans-and-ai|dipartimento di ingegneria': 'human aware planning behaviour prediction human robot agent interaction human machine teams hri interaction',
+        'humans-and-ai|dipartimento di matematica e informatica': 'human computer interaction human in the loop systems reinforcement learning with human feedback rlhf human ai collaboration',
+        'data-mining|dipartimento di ingegneria': 'anomaly outlier detection big data scalability data visualisation information retrieval intelligent database systems mining spatial temporal data rule mining pattern mining data streams',
+        'data-mining|dipartimento di matematica e informatica': 'graph mining social network analysis community mining big data scalability data mining intelligent databases',
+        'constraints-and-satisfiability|dipartimento di ingegneria': 'constraint learning acquisition constraint optimisation constraint programming constraint satisfaction distributed csp dynamic programming global constraints knowledge compilation mixed discrete continuous optimisation satisfiability sat smt solvers tools',
+        'constraints-and-satisfiability|dipartimento di matematica e informatica': 'constraint optimisation constraint programming mixed discrete continuous optimisation satisfiability sat satisfiability modulo theories smt',
+        'computer-vision|dipartimento di ingegneria': '3d computer vision explainability in computer vision machine learning for computer vision motion tracking object detection categorisation scene analysis understanding segmentation grouping shape analysis',
+        'computer-vision|dipartimento di matematica e informatica': '3d computer vision computer vision theory image video generation language vision machine learning for computer vision medical biological imaging object detection categorisation segmentation grouping shape analysis'
+      };
+
+      var STOPWORDS = {
+        'a': 1, 'ad': 1, 'al': 1, 'alla': 1, 'allo': 1, 'ai': 1, 'agli': 1, 'alle': 1,
+        'and': 1, 'con': 1, 'da': 1, 'dei': 1, 'del': 1, 'della': 1, 'delle': 1,
+        'di': 1, 'e': 1, 'for': 1, 'il': 1, 'in': 1, 'la': 1, 'le': 1, 'of': 1,
+        'per': 1, 'the': 1, 'to': 1, 'un': 1, 'una': 1
+      };
+
+      function ready(fn) {
+        if (document.readyState !== 'loading') fn();
+        else document.addEventListener('DOMContentLoaded', fn);
+      }
+
+      function normalise(value) {
+        return (value || '')
+          .toString()
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[\u2018\u2019]/g, "'")
+          .replace(/[^a-z0-9]+/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function getTokens(value) {
+        var text = normalise(value);
+        if (!text) return [];
+        return text.split(' ').filter(function (token) {
+          return token.length > 1 && !STOPWORDS[token];
+        });
+      }
+
+      function matches(query, haystack) {
+        var q = normalise(query);
+        var h = normalise(haystack);
+        var parts;
+        if (!q) return true;
+        if (h.indexOf(q) !== -1) return true;
+        parts = getTokens(q);
+        if (!parts.length) return true;
+        return parts.every(function (token) { return h.indexOf(token) !== -1; });
+      }
+
+      function deptTitle(section) {
+        var h4 = section.querySelector('h4');
+        var title = '';
+        if (!h4) return '';
+        Array.prototype.forEach.call(h4.childNodes, function (node) {
+          if (node.nodeType === 3) title += node.textContent;
+        });
+        return title.trim() || h4.textContent.replace(/\s+\d+\s*$/, '').trim();
+      }
+
+      function buildCardHaystack(card) {
+        var id = card.id || '';
+        var extra = MACROAREA_KEYWORDS[id] || '';
+        Array.prototype.forEach.call(card.querySelectorAll('.iaunife-dept'), function (section) {
+          var key = id + '|' + normalise(deptTitle(section));
+          extra += ' ' + (DEPT_KEYWORDS[key] || '');
+        });
+        return [card.getAttribute('data-search') || '', card.textContent || '', extra].join(' ');
+      }
+
+      function buildDeptHaystack(card, section) {
+        var key = (card.id || '') + '|' + normalise(deptTitle(section));
+        return [section.textContent || '', DEPT_KEYWORDS[key] || '', MACROAREA_KEYWORDS[card.id] || ''].join(' ');
+      }
+
+      ready(function () {
+        var root = document.querySelector('.iaunife-competence');
+        if (!root) return;
+
+        var cardsContainer = root.querySelector('.iaunife-cards');
+        var cards = Array.prototype.slice.call(root.querySelectorAll('.iaunife-card'));
+        if (!cardsContainer || !cards.length) return;
+
+        cards.forEach(function (card) {
+          card.setAttribute('data-iaunife-search-index', buildCardHaystack(card));
+        });
+
+        var search = root.querySelector('.iaunife-search');
+
+        if (!search) {
+          search = document.createElement('div');
+          search.className = 'iaunife-search';
+          search.setAttribute('role', 'search');
+          search.setAttribute('aria-label', 'Ricerca competenze e contatti');
+          search.innerHTML = [
+            '<label for="iaunife-search-input"><strong>Cerca competenze, metodi o contatti</strong></label>',
+            '<div class="iaunife-search-row">',
+            '<input id="iaunife-search-input" class="iaunife-search-input" type="search" autocomplete="off" placeholder="Es. PINNs, constraint programming, LLM, robotica, computer vision...">',
+            '<button type="button" class="iaunife-search-reset" hidden>Annulla</button>',
+            '</div>',
+            /*        '<p class="iaunife-search-help">La ricerca usa anche keyword tecniche aggiuntive, soprattutto per le competenze dichiarate da Matematica e Informatica e Ingegneria.</p>',*/
+            '<p class="iaunife-search-status" aria-live="polite"></p>'
+          ].join('');
+          cardsContainer.parentNode.insertBefore(search, cardsContainer);
+        }
+
+        var input = search.querySelector('.iaunife-search-input');
+        var reset = search.querySelector('.iaunife-search-reset');
+        var status = search.querySelector('.iaunife-search-status');
+        if (!input) return;
+
+        function update() {
+          var term = input.value.trim();
+          var visible = 0;
+          var highlighted = 0;
+
+          cards.forEach(function (card) {
+            var cardHaystack = card.getAttribute('data-iaunife-search-index') || buildCardHaystack(card);
+            var deptSections = Array.prototype.slice.call(card.querySelectorAll('.iaunife-dept'));
+            var deptHit = false;
+
+            deptSections.forEach(function (section) {
+              var sectionHit = !!term && matches(term, buildDeptHaystack(card, section));
+              section.classList.toggle('iaunife-dept-match', sectionHit);
+              if (sectionHit) {
+                deptHit = true;
+                highlighted += 1;
+              }
+            });
+
+            var hit = !term || matches(term, cardHaystack) || deptHit;
+            card.hidden = !hit;
+
+            if (term && hit) {
+              if (!card.open) card.setAttribute('data-iaunife-opened-by-search', '1');
+              card.open = true;
+            }
+
+            if (!term && card.getAttribute('data-iaunife-opened-by-search') === '1') {
+              card.open = false;
+              card.removeAttribute('data-iaunife-opened-by-search');
+            }
+
+            if (hit) visible += 1;
+          });
+
+          if (status) {
+            if (!term) status.textContent = cards.length + ' macroaree disponibili.';
+            else if (visible === 0) status.textContent = 'Nessuna macroarea trovata. Prova con un nome, un Dipartimento/Ufficio o un tema piu generale.';
+            else if (highlighted > 0) status.textContent = visible + ' macroaree trovate. I riquadri evidenziati indicano corrispondenze dirette con keyword di competenza.';
+            else if (visible === 1) status.textContent = '1 macroarea trovata.';
+            else status.textContent = visible + ' macroaree trovate.';
+          }
+
+          if (reset) reset.hidden = !term;
+        }
+
+        input.addEventListener('input', update);
+
+        if (reset) {
+          reset.addEventListener('click', function () {
+            input.value = '';
+            update();
+            input.focus();
+          });
+        }
+
+        update();
+      });
+    }());
+
+  </script>
+</body>
+
+</html>
+
